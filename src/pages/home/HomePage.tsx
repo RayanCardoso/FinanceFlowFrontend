@@ -92,17 +92,11 @@ function AccountSummary({ user }: { user: UserResponse }) {
         </div>
         <div className="ledger__row">
           <dt>Email</dt>
-          <dd>{user.email}</dd>
-        </div>
-        <div className="ledger__row">
-          <dt>Celular</dt>
           <dd>
-            {user.phone ?? 'Não informado'}
-            {user.phone && (
-              <span className={user.phoneConfirmed ? 'status status--ok' : 'status status--pending'}>
-                {user.phoneConfirmed ? 'confirmado' : 'não confirmado'}
-              </span>
-            )}
+            {user.email}
+            <span className={user.emailConfirmed ? 'status status--ok' : 'status status--pending'}>
+              {user.emailConfirmed ? 'confirmado' : 'não confirmado'}
+            </span>
           </dd>
         </div>
         <div className="ledger__row">

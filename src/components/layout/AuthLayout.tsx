@@ -13,7 +13,7 @@ export function AuthLayout({ title, description, children }: AuthLayoutProps) {
       <aside className="auth-shell__brand">
         <p className="brand-mark">FinanceFlow</p>
         <p className="auth-shell__statement">Cada lançamento no lugar certo.</p>
-        <p className="auth-shell__note">A entrada é confirmada por um código enviado ao seu celular.</p>
+        <p className="auth-shell__note">A entrada é confirmada por um código enviado ao seu email.</p>
       </aside>
 
       <main className="auth-shell__content">

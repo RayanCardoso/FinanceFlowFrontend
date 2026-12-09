@@ -6,7 +6,7 @@ import { inMinutes, jsonResponse, mockFetch, renderApp, requestBody } from '../.
 describe('LoginPage', () => {
   it('pede o código e leva para a tela de confirmação', async () => {
     const fetchMock = mockFetch(
-      jsonResponse({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedPhone: '+55*******4321' }),
+      jsonResponse({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedEmail: 'a**@test.com' }),
     )
     const user = userEvent.setup()
     renderApp('/login')
@@ -16,7 +16,7 @@ describe('LoginPage', () => {
     await user.click(screen.getByRole('button', { name: 'Entrar' }))
 
     expect(await screen.findByRole('heading', { name: 'Confirme o código' })).toBeInTheDocument()
-    expect(screen.getByText('+55*******4321')).toBeInTheDocument()
+    expect(screen.getByText('a**@test.com')).toBeInTheDocument()
     expect(fetchMock.mock.calls[0][0]).toBe('/api/auth/login')
     expect(requestBody(fetchMock)).toEqual({ email: 'ana@example.com', password: 'senha-segura' })
   })

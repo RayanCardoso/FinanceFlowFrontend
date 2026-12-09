@@ -2,5 +2,6 @@
 export interface TwoFactorChallengeResponse {
   challengeId: string
   expiresAt: string
-  maskedPhone: string
+  /** Email para onde o código foi enviado, mascarado (ex.: a*******a@gmail.com). */
+  maskedEmail: string
 }

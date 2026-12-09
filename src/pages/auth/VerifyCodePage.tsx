@@ -27,7 +27,7 @@ export function VerifyCodePage() {
       title="Confirme o código"
       description={
         <>
-          Enviamos um código de {CODE_LENGTH} dígitos para <strong>{challenge.maskedPhone}</strong>. Ele vale até{' '}
+          Enviamos um código de {CODE_LENGTH} dígitos para <strong>{challenge.maskedEmail}</strong>. Ele vale até{' '}
           {formatTime(challenge.expiresAt)}.
         </>
       }

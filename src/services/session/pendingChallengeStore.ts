@@ -16,7 +16,7 @@ export function readPendingChallenge(): TwoFactorChallengeResponse | null {
     const isValid =
       typeof value.challengeId === 'string' &&
       typeof value.expiresAt === 'string' &&
-      typeof value.maskedPhone === 'string'
+      typeof value.maskedEmail === 'string'
 
     return isValid ? (value as TwoFactorChallengeResponse) : null
   } catch {

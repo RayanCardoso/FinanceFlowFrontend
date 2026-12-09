@@ -8,7 +8,7 @@ import { loadGoogleIdentity } from './googleIdentity'
 
 const SCRIPT_FAILED_MESSAGE = 'Não foi possível carregar o login do Google. Use email e senha ou tente mais tarde.'
 
-/** Botão do Google: manda o ID token para POST /api/auth/google e já abre a sessão (sem SMS). */
+/** Botão do Google: manda o ID token para POST /api/auth/google e já abre a sessão (sem código por email). */
 export function GoogleSignIn({ clientId }: { clientId: string }) {
   const buttonRef = useRef<HTMLDivElement>(null)
   const { signIn } = useAuth()

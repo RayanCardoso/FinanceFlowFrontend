@@ -9,7 +9,6 @@ import { googleClientId } from '../../config/env'
 import { useFormSubmission } from '../../hooks/useFormSubmission'
 import { authService } from '../../services/auth/authService'
 import { savePendingChallenge } from '../../services/session/pendingChallengeStore'
-import { toE164Phone } from '../../utils/phone'
 
 // Mesmos limites do RegisterUserValidator no backend; a API continua sendo quem valida.
 const PASSWORD_MIN_LENGTH = 8
@@ -18,7 +17,6 @@ const PASSWORD_MAX_LENGTH = 128
 export function RegisterPage() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
-  const [phone, setPhone] = useState('')
   const [password, setPassword] = useState('')
   const { errors, isSubmitting, submit } = useFormSubmission()
   const navigate = useNavigate()
@@ -26,7 +24,7 @@ export function RegisterPage() {
   return (
     <AuthLayout
       title="Criar conta"
-      description="Depois de criar a conta, confirme o celular com o código que enviamos por SMS."
+      description="Depois de criar a conta, confirme o email com o código que enviamos para ele."
     >
       <form
         className="form"
@@ -37,7 +35,6 @@ export function RegisterPage() {
             const challenge = await authService.register({
               name: name.trim(),
               email: email.trim(),
-              phone: toE164Phone(phone),
               password,
             })
             savePendingChallenge(challenge)
@@ -48,16 +45,6 @@ export function RegisterPage() {
         <ErrorSummary messages={errors} />
         <TextField label="Nome" autoComplete="name" required value={name} onChange={setName} />
         <TextField label="Email" type="email" autoComplete="email" required value={email} onChange={setEmail} />
-        <TextField
-          label="Celular"
-          type="tel"
-          autoComplete="tel"
-          inputMode="tel"
-          required
-          hint="DDD e número, como (11) 98765-4321. Fora do Brasil, comece com + e o código do país."
-          value={phone}
-          onChange={setPhone}
-        />
         <TextField
           label="Senha"
           type="password"

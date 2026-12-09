@@ -9,8 +9,7 @@ const user = {
   id: 'user-1',
   name: 'Ana Souza',
   email: 'ana@example.com',
-  phone: '+5511987654321',
-  phoneConfirmed: true,
+  emailConfirmed: true,
   hasPassword: true,
   googleLinked: false,
   createdAt: '2026-12-08T20:00:00Z',
@@ -24,7 +23,7 @@ describe('VerifyCodePage', () => {
   })
 
   it('confirma o código, guarda o token e abre a conta', async () => {
-    savePendingChallenge({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedPhone: '+55*******4321' })
+    savePendingChallenge({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedEmail: 'a**@test.com' })
     const fetchMock = mockFetch(
       jsonResponse({ userId: 'user-1', accessToken: 'token-123', tokenType: 'Bearer', expiresAt: inMinutes(60) }),
       jsonResponse(user),
@@ -45,7 +44,7 @@ describe('VerifyCodePage', () => {
   })
 
   it('código errado mostra o erro e mantém o desafio', async () => {
-    savePendingChallenge({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedPhone: '+55*******4321' })
+    savePendingChallenge({ challengeId: 'challenge-1', expiresAt: inMinutes(5), maskedEmail: 'a**@test.com' })
     mockFetch(jsonResponse({ errorMessages: ['Código inválido ou expirado.'] }, 401))
     const userAgent = userEvent.setup()
     renderApp('/verify-code')

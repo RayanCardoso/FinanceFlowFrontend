@@ -17,7 +17,7 @@ export function LoginPage() {
   const navigate = useNavigate()
 
   return (
-    <AuthLayout title="Entrar" description="Use seu email e senha. Em seguida, enviamos um código por SMS.">
+    <AuthLayout title="Entrar" description="Use seu email e senha. Em seguida, enviamos um código para o seu email.">
       <form
         className="form"
         noValidate
