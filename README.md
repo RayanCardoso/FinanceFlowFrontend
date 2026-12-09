@@ -10,7 +10,7 @@ src/
   hooks/           hooks reutilizáveis (useFormSubmission)
   components/      componentes por assunto (forms, layout, routing, auth)
   pages/           uma pasta por área (auth, home), uma página por arquivo
-  utils/           funções puras (telefone em E.164, datas em pt-BR)
+  utils/           funções puras (datas em pt-BR)
   config/          variáveis de ambiente
   test/            setup do Vitest e utilitários de teste
 ```
@@ -34,7 +34,7 @@ npm run dev
 
 Abra `http://localhost:5173`. Em desenvolvimento, o Vite repassa `/api` para a API, então o backend não precisa de CORS.
 
-Para mudar o destino do proxy ou ligar o login com Google, copie `.env.example` para `.env.local` e ajuste:
+Para mudar o destino do proxy ou ligar o login com Google, copie `.env.example` para `.env` (ignorado pelo git) e ajuste:
 
 | Variável | Para quê |
 |---|---|
@@ -53,12 +53,12 @@ Para mudar o destino do proxy ou ligar o login com Google, copie `.env.example` 
 
 ## Fluxo de autenticação
 
-1. **Cadastro** (`/register`) ou **login** (`/login`) chamam a API, que envia um código de 6 dígitos por SMS.
+1. **Cadastro** (`/register`) ou **login** (`/login`) chamam a API, que envia um código de 6 dígitos por email.
    Em desenvolvimento, a API usa o provedor `Console`: o código aparece no log da API.
 2. **Confirmação** (`/verify-code`) troca o código pelo token de acesso.
 3. O token fica no `sessionStorage` (some ao fechar a aba) e a sessão termina sozinha no `expiresAt` do token.
 4. A **conta** (`/`) mostra os dados de `GET /api/users/me`. Se a API recusar o token (401), a sessão é encerrada e volta para o login.
 
-Com `VITE_GOOGLE_CLIENT_ID` definido, o botão do Google entra direto, sem SMS.
+Com `VITE_GOOGLE_CLIENT_ID` definido, o botão do Google entra direto, sem código por email.
 
 Os erros da API chegam no formato `{ "errorMessages": [...] }` e aparecem no topo do formulário.
