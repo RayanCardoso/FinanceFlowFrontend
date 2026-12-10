@@ -1,0 +1,438 @@
+/*
+ * FinanceFlow — direção visual "livro-caixa": sóbrio, preciso, de confiança.
+ * Papel claro, tinta escura, um único acento verde-escuro (dinheiro, não "IA"),
+ * filetes de 1px no lugar de sombras e cantos quase retos.
+ */
+:root {
+  --color-paper: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-ink: #1b1e1a;
+  --color-ink-muted: #5b6058;
+  --color-rule: #d8d4ca;
+  --color-rule-strong: #b9b4a8;
+  --color-accent: #1e5a45;
+  --color-accent-strong: #154535;
+  --color-accent-on-ink: #8fc4ad;
+  --color-danger: #9e3324;
+  --color-danger-surface: #fbedea;
+  --color-ok: #2d6a4f;
+  --color-pending: #8a5a00;
+
+  /* Sistema no corpo (rápido, nativo, acentos perfeitos); serifa só nos títulos. */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius: 2px;
+  --ledger-line: 32px;
+  --transition-fast: 120ms ease-out;
+
+  color: var(--color-ink);
+  background: var(--color-paper);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Marca ---------- */
+
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.brand-mark--compact {
+  font-size: 1.125rem;
+}
+
+/* ---------- Telas de entrada ---------- */
+
+.auth-shell {
+  display: grid;
+  min-height: 100vh;
+  grid-template-columns: minmax(300px, 38%) 1fr;
+}
+
+.auth-shell__brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-6) var(--space-7) calc(var(--space-6) + var(--space-5));
+  color: var(--color-paper);
+  /* Pauta de livro-caixa: linhas horizontais e a margem dupla à esquerda. */
+  background:
+    linear-gradient(90deg, transparent 31px, var(--color-accent-on-ink) 31px, var(--color-accent-on-ink) 32px, transparent 32px, transparent 35px, var(--color-accent-on-ink) 35px, var(--color-accent-on-ink) 36px, transparent 36px),
+    repeating-linear-gradient(180deg, transparent 0, transparent calc(var(--ledger-line) - 1px), rgb(245 243 238 / 0.07) calc(var(--ledger-line) - 1px), rgb(245 243 238 / 0.07) var(--ledger-line)),
+    var(--color-ink);
+}
+
+.auth-shell__statement {
+  margin-top: auto;
+  max-width: 16ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.auth-shell__note {
+  max-width: 34ch;
+  color: rgb(245 243 238 / 0.72);
+  font-size: 0.9375rem;
+}
+
+.auth-shell__content {
+  display: flex;
+  align-items: center;
+  padding: var(--space-7) var(--space-6);
+}
+
+.auth-panel {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-panel__title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.auth-panel__description {
+  margin-top: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.auth-panel__description strong {
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.auth-panel__switch {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Formulários ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-rule-strong);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  transition: border-color var(--transition-fast);
+}
+
+.field__input:hover {
+  border-color: var(--color-ink-muted);
+}
+
+.field__input:focus-visible {
+  border-color: var(--color-accent);
+  outline-offset: 0;
+}
+
+.field__input--code {
+  max-width: 12ch;
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+}
+
+.field__hint {
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+}
+
+.error-summary {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-danger);
+  background: var(--color-danger-surface);
+  color: var(--color-danger);
+  font-size: 0.9375rem;
+}
+
+.error-summary ul {
+  padding-left: var(--space-4);
+}
+
+/* ---------- Botões ---------- */
+
+.button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.button:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.button--primary {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--color-accent-strong);
+}
+
+.button--secondary {
+  border-color: var(--color-rule-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.button--secondary:hover {
+  border-color: var(--color-ink-muted);
+}
+
+.button--quiet {
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.button--quiet:hover {
+  border-color: var(--color-rule-strong);
+}
+
+/* ---------- Login com Google ---------- */
+
+.alt-sign-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.alt-sign-in__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+}
+
+.alt-sign-in__divider::before,
+.alt-sign-in__divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--color-rule);
+}
+
+.alt-sign-in__button {
+  min-height: 44px;
+}
+
+.alt-sign-in__status {
+  color: var(--color-ink-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Área logada ---------- */
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-6);
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+.account {
+  max-width: 720px;
+  padding: var(--space-7) var(--space-6);
+}
+
+.account__title {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.account__subtitle,
+.account__status {
+  margin-top: var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.account__failure {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+/* Dados da conta em linhas de livro-caixa: rótulo à esquerda, valor à direita, filete entre elas. */
+.ledger {
+  margin-top: var(--space-6);
+  border-top: 2px solid var(--color-ink);
+}
+
+.ledger__row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.ledger__row dt {
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.ledger__row dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status--ok {
+  color: var(--color-ok);
+}
+
+.status--pending {
+  color: var(--color-pending);
+}
+
+/* ---------- Telas estreitas ---------- */
+
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+
+  .auth-shell__brand {
+    padding: var(--space-5) var(--space-5) var(--space-5) calc(var(--space-5) + var(--space-6));
+  }
+
+  .auth-shell__statement {
+    max-width: none;
+    margin-top: 0;
+    font-size: 1.375rem;
+  }
+
+  .auth-shell__note {
+    display: none;
+  }
+
+  .auth-shell__content {
+    align-items: flex-start;
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .app-bar,
+  .account {
+    padding-inline: var(--space-5);
+  }
+
+  .ledger__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
